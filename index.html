@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#020716">
+  <meta name="description" content="晓晓，我爱你。愿所有星光，都替我落在你身上。">
+  <meta property="og:title" content="晓晓，我爱你">
+  <meta property="og:description" content="愿所有星光，都替我落在你身上。">
+  <meta property="og:type" content="website">
+  <title>晓晓，我爱你</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23fff3b0' d='m32 4 6.2 19.8L58 30l-19.8 6.2L32 56l-6.2-19.8L6 30l19.8-6.2z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7fbff;
+      --mint: #78ffd1;
+      --gold: #ffe8a3;
+      --rose: #ff8ebe;
+      --ice: #a9d8ff;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #020716;
+    }
+    body {
+      position: relative;
+      color: var(--ink);
+      font-family: "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", "Noto Serif CJK SC", serif;
+      background:
+        radial-gradient(circle at 50% 74%, rgba(23, 107, 92, .24), transparent 28%),
+        radial-gradient(circle at 9% 18%, rgba(66, 109, 185, .24), transparent 28%),
+        radial-gradient(circle at 88% 14%, rgba(118, 57, 145, .19), transparent 24%),
+        linear-gradient(180deg, #01040e 0%, #041027 54%, #07162b 100%);
+      isolation: isolate;
+      overscroll-behavior: none;
+    }
+    body::before, body::after {
+      position: fixed;
+      content: "";
+      pointer-events: none;
+      filter: blur(52px);
+      opacity: .34;
+      z-index: -2;
+    }
+    body::before {
+      width: 76vmax;
+      height: 22vmax;
+      top: 24%;
+      left: -30vmax;
+      border-radius: 50%;
+      background: linear-gradient(100deg, transparent, rgba(24, 226, 184, .22), transparent);
+      transform: rotate(-25deg);
+      animation: aurora-left 14s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 66vmax;
+      height: 18vmax;
+      top: 8%;
+      right: -26vmax;
+      border-radius: 50%;
+      background: linear-gradient(100deg, transparent, rgba(118, 128, 255, .20), rgba(255, 99, 177, .10), transparent);
+      transform: rotate(22deg);
+      animation: aurora-right 17s ease-in-out infinite alternate;
+    }
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      touch-action: none;
+    }
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(1, 4, 14, .20), transparent 24%, transparent 66%, rgba(1, 6, 16, .68)),
+        radial-gradient(ellipse at center, transparent 44%, rgba(0, 3, 12, .43) 100%);
+    }
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .075;
+      z-index: 2;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    header {
+      position: fixed;
+      top: max(4.4vh, 28px);
+      left: 50%;
+      width: min(88vw, 700px);
+      transform: translateX(-50%);
+      z-index: 4;
+      text-align: center;
+      pointer-events: none;
+      animation: reveal 1.5s .2s both;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: rgba(219, 238, 255, .62);
+      font-family: "Baskerville", "Times New Roman", serif;
+      font-size: clamp(8px, 1.8vw, 11px);
+      letter-spacing: .48em;
+      text-transform: uppercase;
+      text-shadow: 0 0 16px rgba(158, 214, 255, .45);
+    }
+    h1 {
+      margin: 0;
+      font-family: "Baskerville", "Didot", "Times New Roman", serif;
+      font-size: clamp(27px, 6.3vw, 54px);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: .04em;
+      line-height: 1;
+      color: #f7fdff;
+      text-shadow: 0 0 7px rgba(255,255,255,.82), 0 0 22px rgba(125,231,255,.66), 0 0 52px rgba(61,217,198,.40);
+    }
+    .message {
+      position: fixed;
+      left: 50%;
+      bottom: max(7.2vh, 36px);
+      width: min(90vw, 720px);
+      transform: translateX(-50%);
+      z-index: 5;
+      text-align: center;
+      pointer-events: none;
+      animation: message-in 1.5s 1.35s both;
+    }
+    .message::before {
+      position: absolute;
+      content: "";
+      left: 50%;
+      top: -30px;
+      width: min(78vw, 470px);
+      height: 172px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(1,9,22,.78), rgba(1,9,22,.34) 45%, transparent 72%);
+      filter: blur(6px);
+      z-index: -1;
+    }
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-size: 13px;
+    }
+    .ornament-line::before, .ornament-line::after {
+      content: "";
+      width: clamp(31px, 10vw, 86px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,232,163,.8));
+      box-shadow: 0 0 8px rgba(255,232,163,.52);
+    }
+    .ornament-line::after { transform: scaleX(-1); }
+    .to {
+      margin: 0 0 10px;
+      color: rgba(219, 240, 255, .64);
+      font-size: clamp(11px, 2.8vw, 14px);
+      letter-spacing: .28em;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(39px, 10.7vw, 86px);
+      font-weight: 400;
+      line-height: .96;
+      letter-spacing: .07em;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,.96), 0 0 24px rgba(255,222,220,.62), 0 0 52px rgba(255,116,176,.45);
+    }
+    h2 span {
+      display: inline-block;
+      margin-left: .18em;
+      color: #ffe6f0;
+      background: linear-gradient(110deg, #fff 0%, #ffe2ed 25%, #ff9dc4 52%, #ffe7b6 78%, #fff 100%);
+      background-size: 230% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 13px rgba(255,131,182,.60));
+      animation: shimmer 4.2s linear infinite;
+    }
+    .sub {
+      margin: 17px 0 0;
+      color: rgba(230,243,255,.77);
+      font-size: clamp(11px, 2.7vw, 14px);
+      letter-spacing: .16em;
+      text-shadow: 0 0 16px rgba(153,222,255,.52);
+    }
+    .music-btn {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(17px, env(safe-area-inset-bottom));
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 8px 13px 8px 10px;
+      border: 1px solid rgba(217,244,255,.22);
+      border-radius: 999px;
+      color: rgba(238,249,255,.82);
+      background: rgba(3,15,32,.48);
+      box-shadow: inset 0 0 20px rgba(169,231,255,.05), 0 8px 26px rgba(0,0,0,.22);
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: .08em;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color .25s, background .25s, transform .25s;
+    }
+    .music-btn:hover { border-color: rgba(217,244,255,.45); background: rgba(8,30,52,.62); }
+    .music-btn:active { transform: scale(.96); }
+    .music-icon {
+      position: relative;
+      width: 23px;
+      height: 23px;
+      border: 1px solid rgba(199,238,255,.35);
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(126,229,255,.2);
+    }
+    .music-icon::before {
+      position: absolute;
+      content: "♪";
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 15px;
+      transform: translateY(-1px);
+    }
+    .music-btn.is-playing .music-icon { animation: music-pulse 1.8s ease-in-out infinite; }
+    .music-btn.is-playing .music-icon::before {
+      content: "Ⅱ";
+      font-size: 9px;
+      letter-spacing: 1px;
+      transform: translateX(0);
+    }
+    .hint {
+      position: fixed;
+      left: max(19px, env(safe-area-inset-left));
+      bottom: max(25px, env(safe-area-inset-bottom));
+      z-index: 5;
+      color: rgba(205,229,247,.36);
+      font-family: "Baskerville", "Times New Roman", serif;
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      animation: soft-blink 3.5s ease-in-out infinite;
+    }
+    .fallback {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 30px;
+      text-align: center;
+      color: #fff;
+      background: #020716;
+      z-index: 20;
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translate(-50%,-10px); filter: blur(6px); }
+      to { opacity: 1; transform: translate(-50%,0); filter: blur(0); }
+    }
+    @keyframes message-in {
+      from { opacity: 0; transform: translate(-50%,24px); filter: blur(9px); }
+      to { opacity: 1; transform: translate(-50%,0); filter: blur(0); }
+    }
+    @keyframes shimmer { to { background-position: -230% 0; } }
+    @keyframes music-pulse {
+      50% { box-shadow: 0 0 23px rgba(126,229,255,.5); transform: scale(1.06); }
+    }
+    @keyframes soft-blink { 50% { opacity: .52; } }
+    @keyframes aurora-left {
+      to { transform: rotate(-10deg) translate3d(18vw,4vh,0) scaleY(1.25); opacity: .52; }
+    }
+    @keyframes aurora-right {
+      to { transform: rotate(10deg) translate3d(-16vw,8vh,0) scaleY(.8); opacity: .45; }
+    }
+    @media (max-height: 680px) {
+      header { top: 18px; }
+      .message { bottom: 49px; }
+      .to { margin-bottom: 5px; }
+      .sub { margin-top: 9px; }
+    }
+    @media (min-aspect-ratio: 16/10) and (min-width: 850px) {
+      header { top: 6vh; }
+      .message { bottom: 8vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before, body::after, h2 span, .hint, .music-btn.is-playing .music-icon { animation: none; }
+      header, .message { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <header>
+    <p class="eyebrow">Merry Christmas · 2026</p>
+    <h1>Merry Christmas</h1>
+  </header>
+  <main class="message" aria-label="给晓晓的圣诞祝福">
+    <div class="ornament-line" aria-hidden="true">✦</div>
+    <p class="to">给最特别的你</p>
+    <h2>晓晓<span>我爱你</span></h2>
+    <p class="sub">愿所有星光，都替我落在你身上。</p>
+  </main>
+  <div class="hint" aria-hidden="true">星光照亮你</div>
+  <button class="music-btn" id="musicButton" type="button" aria-pressed="false" aria-label="开启背景音乐">
+    <span class="music-icon" aria-hidden="true"></span>
+    <span id="musicLabel">开启音乐</span>
+  </button>
+  <noscript><div class="fallback">晓晓，我爱你。愿所有星光，都替我落在你身上。</div></noscript>
+  <script>
+    (() => {
+      "use strict";
+      const canvas = document.getElementById("scene");
+      const context = canvas.getContext("2d", { alpha: true });
+      const musicButton = document.getElementById("musicButton");
+      const musicLabel = document.getElementById("musicLabel");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0, height = 0, dpr = 1, lastTime = 0, elapsed = 0;
+      let stars = [], snow = [], bokeh = [], tree = [], branches = [], lights = [], sparkles = [], shootingStars = [];
+      let pointerX = 0, pointerY = 0, smoothPointerX = 0, smoothPointerY = 0;
+      let treeMetrics = {}, nextShootingStar = 4.5, glowSprites = {};
+      const palettes = {
+        pine: [[49,255,181],[92,231,212],[147,255,218],[35,203,154]],
+        jewel: [[255,222,138],[255,125,171],[125,201,255],[255,250,218]]
+      };
+      const random = (min, max) => min + Math.random() * (max - min);
+      const pick = (items) => items[Math.floor(Math.random() * items.length)];
+      const spriteCache = new Map();
+
+      function makeGlowSprite(color, size = 64) {
+        const sprite = document.createElement("canvas");
+        sprite.width = size;
+        sprite.height = size;
+        const ctx = sprite.getContext("2d");
+        const radius = size / 2;
+        const gradient = ctx.createRadialGradient(radius, radius, 0, radius, radius, radius);
+        gradient.addColorStop(0, `rgba(${color[0]},${color[1]},${color[2]},1)`);
+        gradient.addColorStop(.08, `rgba(${color[0]},${color[1]},${color[2]},.90)`);
+        gradient.addColorStop(.24, `rgba(${color[0]},${color[1]},${color[2]},.36)`);
+        gradient.addColorStop(.55, `rgba(${color[0]},${color[1]},${color[2]},.08)`);
+        gradient.addColorStop(1, `rgba(${color[0]},${color[1]},${color[2]},0)`);
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, size, size);
+        return sprite;
+      }
+
+      function busySprite(color) {
+        const key = color.join(",");
+        if (!spriteCache.has(key)) spriteCache.set(key, makeGlowSprite(color, 96));
+        return spriteCache.get(key);
+      }
+
+      function buildGlowSprites() {
+        glowSprites.mint = makeGlowSprite([73,255,192]);
+        glowSprites.gold = makeGlowSprite([255,222,132]);
+        glowSprites.rose = makeGlowSprite([255,122,177]);
+        glowSprites.ice = makeGlowSprite([139,211,255]);
+        glowSprites.white = makeGlowSprite([235,249,255]);
+      }
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildScene();
+      }
+
+      function buildScene() {
+        const compact = width < 620;
+        const starCount = compact ? 170 : 260;
+        const snowCount = compact ? 66 : 105;
+        const bokehCount = compact ? 18 : 30;
+        const treeCount = compact ? 1450 : 2400;
+        const branchCount = compact ? 310 : 470;
+        const lightCount = compact ? 112 : 180;
+        treeMetrics = {
+          centerX: width * .5,
+          baseY: height * .77,
+          treeHeight: Math.min(height * .55, width * 1.34, 660),
+          maxRadius: Math.min(height * .168, width * .335, 188),
+          focal: Math.max(580, Math.min(width, height) * .78)
+        };
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height * .88,
+          radius: random(.22, 1.42),
+          alpha: random(.25, .9),
+          phase: random(0, Math.PI * 2),
+          speed: random(.55, 1.6),
+          depth: random(.25, 1)
+        }));
+        snow = Array.from({ length: snowCount }, () => {
+          const depth = random(.2, 1);
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: random(.6, 2.15) * depth,
+            speed: random(10, 28) * depth,
+            drift: random(-9, 11),
+            phase: random(0, Math.PI * 2),
+            alpha: random(.22, .7) * depth
+          };
+        });
+        bokeh = Array.from({ length: bokehCount }, () => ({
+          x: Math.random() * width,
+          y: random(height * .06, height * .86),
+          radius: random(7, 29),
+          alpha: random(.025, .095),
+          phase: random(0, Math.PI * 2),
+          color: pick([[77,255,190],[255,220,130],[128,195,255],[255,122,174]])
+        }));
+        tree = Array.from({ length: treeCount }, () => {
+          const heightRatio = Math.pow(Math.random(), .75);
+          const tierPosition = heightRatio * 8;
+          const tierLocal = tierPosition % 1;
+          const angle = Math.random() * Math.PI * 2;
+          const radial = .12 + .88 * Math.sqrt(Math.random());
+          const tierFlare = 1 + .075 * Math.pow(1 - tierLocal, .55);
+          const radius = Math.pow(1 - heightRatio, .84) * radial * tierFlare;
+          const colorRoll = Math.random();
+          const palette = colorRoll > .965 ? "jewel" : "pine";
+          return {
+            angle, heightRatio, radius,
+            color: pick(palettes[palette]),
+            size: random(.45, 1.38) * (colorRoll > .965 ? 1.35 : 1),
+            alpha: random(.24, .9),
+            phase: random(0, Math.PI * 2)
+          };
+        });
+        branches = Array.from({ length: branchCount }, () => {
+          const heightRatio = Math.pow(Math.random(), .72);
+          const angle = Math.random() * Math.PI * 2;
+          const radial = .48 + .52 * Math.sqrt(Math.random());
+          return {
+            angle,
+            heightRatio,
+            radius: Math.pow(1 - heightRatio, .86) * radial,
+            innerRadius: random(.035, .16),
+            angleJitter: random(-.018, .018),
+            drop: random(.012, .052),
+            alpha: random(.06, .24),
+            tone: Math.random() > .78 ? "jewel" : "pine"
+          };
+        });
+        lights = Array.from({ length: lightCount }, (_, index) => {
+          const heightRatio = index / (lightCount - 1);
+          const strand = index % 2;
+          const angle = heightRatio * Math.PI * 10.5 + strand * Math.PI;
+          const radius = (1 - heightRatio) * (.75 + .18 * Math.sin(heightRatio * Math.PI * 8));
+          const colorRoll = index % 7;
+          const colorName = colorRoll === 0 ? "rose" : colorRoll < 4 ? "gold" : colorRoll < 6 ? "ice" : "mint";
+          return {
+            angle, heightRatio, radius, colorName,
+            phase: random(0, Math.PI * 2),
+            speed: random(.85, 1.8),
+            size: random(4.5, 8.5)
+          };
+        });
+        sparkles = [];
+        shootingStars = [];
+      }
+
+      function projectTreePoint(point, rotation, focal, cx, baseY, treeHeight, maxRadius, tiltX) {
+        const angle = point.angle + rotation;
+        const worldX = Math.cos(angle) * point.radius * maxRadius;
+        const worldZ = Math.sin(angle) * point.radius * maxRadius;
+        const worldY = point.heightRatio * treeHeight;
+        const perspective = focal / (focal + worldZ * .58);
+        return {
+          x: cx + worldX * perspective,
+          y: baseY - worldY * perspective + worldX * tiltX,
+          z: worldZ,
+          perspective
+        };
+      }
+
+      function drawBackground(time) {
+        context.clearRect(0, 0, width, height);
+        const lowerGlow = context.createRadialGradient(
+          treeMetrics.centerX, treeMetrics.baseY, 10,
+          treeMetrics.centerX, treeMetrics.baseY, width * .42
+        );
+        lowerGlow.addColorStop(0, "rgba(26,175,131,.13)");
+        lowerGlow.addColorStop(.36, "rgba(12,76,87,.075)");
+        lowerGlow.addColorStop(1, "rgba(0,0,0,0)");
+        context.fillStyle = lowerGlow;
+        context.fillRect(0, 0, width, height);
+        context.save();
+        context.globalCompositeOperation = "lighter";
+        for (const star of stars) {
+          const twinkle = .52 + .48 * Math.sin(time * .00125 * star.speed + star.phase);
+          const alpha = star.alpha * twinkle;
+          const x = star.x + smoothPointerX * star.depth * 4;
+          const y = star.y + smoothPointerY * star.depth * 2;
+          context.beginPath();
+          context.fillStyle = `rgba(218,239,255,${alpha})`;
+          context.arc(x, y, star.radius, 0, Math.PI * 2);
+          context.fill();
+          if (star.radius > 1.13) {
+            const glowSize = 7 + star.radius * 5;
+            context.globalAlpha = alpha * .54;
+            context.drawImage(glowSprites.ice, x - glowSize / 2, y - glowSize / 2, glowSize, glowSize);
+            context.globalAlpha = 1;
+          }
+        }
+        for (const orb of bokeh) {
+          const pulse = .7 + Math.sin(time * .0007 + orb.phase) * .3;
+          context.globalAlpha = orb.alpha * pulse;
+          const size = orb.radius * 4;
+          context.drawImage(
+            busySprite(orb.color),
+            orb.x - size / 2 + smoothPointerX * 9,
+            orb.y - size / 2 + smoothPointerY * 5,
+            size, size
+          );
+        }
+        context.restore();
+      }
+
+      function drawTree(time) {
+        const { centerX, baseY, treeHeight, maxRadius, focal } = treeMetrics;
+        const rotation = reduceMotion ? .24 : Math.sin(time * .0001) * .28 + time * .000055;
+        const tiltX = smoothPointerX * .060;
+        drawGroundGlow(time, centerX, baseY);
+        drawRibbon(rotation, focal, centerX, baseY, treeHeight, maxRadius, tiltX);
+        drawBranches(rotation, focal, centerX, baseY, treeHeight, maxRadius, tiltX);
+
+        const projected = new Array(tree.length);
+        for (let index = 0; index < tree.length; index++) {
+          const point = tree[index];
+          const p = projectTreePoint(point, rotation, focal, centerX, baseY, treeHeight, maxRadius, tiltX);
+          const depthLight = .52 + .48 * ((p.z / maxRadius) * .5 + .5);
+          const shimmer = .78 + Math.sin(time * .0012 + point.phase + point.heightRatio * 7) * .22;
+          projected[index] = {
+            x: p.x, y: p.y, z: p.z,
+            size: point.size * p.perspective * (1 + shimmer * .20),
+            alpha: point.alpha * depthLight * shimmer,
+            color: point.color
+          };
+        }
+        projected.sort((a, b) => a.z - b.z);
+
+        context.save();
+        context.globalCompositeOperation = "lighter";
+        const groups = new Map();
+        for (const point of projected) {
+          const key = point.color.join(",");
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(point);
+        }
+        for (const [key, points] of groups) {
+          context.fillStyle = `rgb(${key})`;
+          context.globalAlpha = .82;
+          context.beginPath();
+          for (const point of points) {
+            context.moveTo(point.x + point.size, point.y);
+            context.arc(point.x, point.y, point.size, 0, Math.PI * 2);
+          }
+          context.fill();
+        }
+        context.restore();
+        drawFairyLights(rotation, focal, centerX, baseY, treeHeight, maxRadius, tiltX, time);
+        drawTreeTop(rotation, time, centerX, baseY, treeHeight, focal, maxRadius, tiltX);
+      }
+
+      function drawBranches(rotation, focal, cx, baseY, treeHeight, maxRadius, tiltX) {
+        const groups = {
+          pine: [],
+          jewel: []
+        };
+        for (const branch of branches) {
+          const start = projectTreePoint(
+            {
+              angle: branch.angle,
+              heightRatio: branch.heightRatio,
+              radius: branch.innerRadius
+            },
+            rotation, focal, cx, baseY, treeHeight, maxRadius, tiltX
+          );
+          const end = projectTreePoint(
+            {
+              angle: branch.angle + branch.angleJitter,
+              heightRatio: Math.max(0, branch.heightRatio - branch.drop),
+              radius: branch.radius
+            },
+            rotation, focal, cx, baseY, treeHeight, maxRadius, tiltX
+          );
+          groups[branch.tone].push({ start, end, alpha: branch.alpha });
+        }
+
+        context.save();
+        context.globalCompositeOperation = "lighter";
+        for (const tone of ["pine", "jewel"]) {
+          const items = groups[tone];
+          context.beginPath();
+          for (const branch of items) {
+            context.moveTo(branch.start.x, branch.start.y);
+            context.lineTo(branch.end.x, branch.end.y);
+          }
+          context.strokeStyle = tone === "jewel" ? "rgba(255,220,147,.13)" : "rgba(49,231,174,.17)";
+          context.lineWidth = .72;
+          context.stroke();
+        }
+        context.restore();
+      }
+
+      function drawGroundGlow(time, cx, baseY) {
+        const glowWidth = treeMetrics.maxRadius * 4.8;
+        const glowHeight = treeMetrics.maxRadius * .64;
+        const pulse = 1 + Math.sin(time * .0009) * .055;
+        const gradient = context.createRadialGradient(cx, baseY, 0, cx, baseY, glowWidth * .5);
+        gradient.addColorStop(0, "rgba(83,255,189,.23)");
+        gradient.addColorStop(.24, "rgba(38,223,168,.115)");
+        gradient.addColorStop(.62, "rgba(31,116,126,.045)");
+        gradient.addColorStop(1, "rgba(0,0,0,0)");
+        context.save();
+        context.globalCompositeOperation = "lighter";
+        context.translate(cx, baseY + 7);
+        context.scale(pulse, 1);
+        context.fillStyle = gradient;
+        context.beginPath();
+        context.ellipse(0, 0, glowWidth * .5, glowHeight * .5, 0, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
+
+      function drawRibbon(rotation, focal, cx, baseY, treeHeight, maxRadius, tiltX) {
+        const strands = [
+          { offset: 0, color: "255,225,148", alpha: .48 },
+          { offset: Math.PI, color: "171,225,255", alpha: .30 }
+        ];
+        context.save();
+        context.globalCompositeOperation = "lighter";
+        for (const strand of strands) {
+          const points = [];
+          for (let i = 0; i <= 76; i++) {
+            const t = i / 76;
+            points.push(projectTreePoint(
+              { angle: t * Math.PI * 10.5 + strand.offset, heightRatio: t, radius: (1 - t) * .91 },
+              rotation, focal, cx, baseY, treeHeight, maxRadius, tiltX
+            ));
+          }
+          context.beginPath();
+          context.moveTo(points[0].x, points[0].y);
+          for (let i = 1; i < points.length - 1; i++) {
+            context.quadraticCurveTo(
+              points[i].x, points[i].y,
+              (points[i].x + points[i + 1].x) * .5,
+              (points[i].y + points[i + 1].y) * .5
+            );
+          }
+          context.strokeStyle = `rgba(${strand.color},${strand.alpha})`;
+          context.lineWidth = 1.1;
+          context.shadowColor = `rgba(${strand.color},.62)`;
+          context.shadowBlur = 9;
+          context.stroke();
+        }
+        context.restore();
+      }
+
+      function drawFairyLights(rotation, focal, cx, baseY, treeHeight, maxRadius, tiltX, time) {
+        const projectedLights = lights.map((light) => ({
+          ...light,
+          ...projectTreePoint(light, rotation, focal, cx, baseY, treeHeight, maxRadius, tiltX)
+        })).sort((a, b) => a.z - b.z);
+        context.save();
+        context.globalCompositeOperation = "lighter";
+        for (const light of projectedLights) {
+          const depthLight = .58 + .42 * ((light.z / maxRadius) * .5 + .5);
+          const twinkle = .62 + .38 * Math.sin(time * .0017 * light.speed + light.phase);
+          const size = light.size * light.perspective * (.80 + twinkle * .42);
+          context.globalAlpha = depthLight * (.82 + twinkle * .18);
+          context.drawImage(glowSprites[light.colorName], light.x - size / 2, light.y - size / 2, size, size);
+          context.globalAlpha = depthLight;
+          context.fillStyle = light.colorName === "gold" ? "rgba(255,247,205,.95)" : "rgba(255,255,255,.94)";
+          context.beginPath();
+          context.arc(light.x, light.y, Math.max(.65, size * .078), 0, Math.PI * 2);
+          context.fill();
+        }
+        context.restore();
+      }
+
+      function drawTreeTop(rotation, time, cx, baseY, treeHeight, focal, maxRadius, tiltX) {
+        const top = projectTreePoint(
+          { angle: rotation, heightRatio: 1.005, radius: .025 },
+          rotation, focal, cx, baseY, treeHeight, maxRadius, tiltX
+        );
+        const pulse = 1 + Math.sin(time * .0028) * .135;
+        const size = Math.min(width, height) * .105 * pulse;
+        context.save();
+        context.globalCompositeOperation = "lighter";
+        context.globalAlpha = .92;
+        context.drawImage(glowSprites.gold, top.x - size * .74, top.y - size * .74, size * 1.48, size * 1.48);
+        context.globalAlpha = .72;
+        context.drawImage(glowSprites.white, top.x - size * .33, top.y - size * .33, size * .66, size * .66);
+        context.restore();
+        const rayLength = size * .48;
+        context.save();
+        context.translate(top.x, top.y);
+        context.rotate(time * .00008);
+        context.globalCompositeOperation = "lighter";
+        context.fillStyle = "rgba(255,248,203,.95)";
+        context.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const angle = -Math.PI / 2 + i * Math.PI / 5;
+          const radius = i % 2 === 0 ? rayLength : rayLength * .15;
+          const x = Math.cos(angle) * radius;
+          const y = Math.sin(angle) * radius;
+          if (i === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        }
+        context.closePath();
+        context.shadowColor = "rgba(255,230,144,.9)";
+        context.shadowBlur = 18;
+        context.fill();
+        context.restore();
+      }
+
+      function drawSnow(delta, time) {
+        context.save();
+        context.globalCompositeOperation = "screen";
+        for (const flake of snow) {
+          flake.y += flake.speed * delta;
+          flake.x += (flake.drift + Math.sin(time * .00075 + flake.phase) * 4) * delta;
+          if (flake.y > height + 8) {
+            flake.y = -8;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x < -8) flake.x = width + 8;
+          if (flake.x > width + 8) flake.x = -8;
+          context.globalAlpha = flake.alpha * (.72 + Math.sin(time * .0012 + flake.phase) * .28);
+          context.fillStyle = "rgba(235,248,255,.92)";
+          context.beginPath();
+          context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.restore();
+      }
+
+      function launchSparkBurst(x, y, amount = 14) {
+        for (let i = 0; i < amount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = random(22, 92);
+          sparkles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 18,
+            life: 1,
+            decay: random(.6, 1.25),
+            size: random(.7, 2.2),
+            color: pick(["255,234,165","255,175,208","165,232,255","230,255,242"])
+          });
+        }
+      }
+
+      function drawSparkles(delta) {
+        context.save();
+        context.globalCompositeOperation = "lighter";
+        for (let index = sparkles.length - 1; index >= 0; index--) {
+          const sparkle = sparkles[index];
+          sparkle.x += sparkle.vx * delta;
+          sparkle.y += sparkle.vy * delta;
+          sparkle.vy += 38 * delta;
+          sparkle.vx *= .985;
+          sparkle.life -= sparkle.decay * delta;
+          if (sparkle.life <= 0) {
+            sparkles.splice(index, 1);
+            continue;
+          }
+          context.globalAlpha = sparkle.life;
+          context.fillStyle = `rgba(${sparkle.color},${sparkle.life})`;
+          context.beginPath();
+          context.arc(sparkle.x, sparkle.y, sparkle.size * sparkle.life, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.restore();
+      }
+
+      function updateShootingStars(delta, time) {
+        if (time > nextShootingStar) {
+          shootingStars.push({
+            x: random(width * .18, width * .82),
+            y: random(height * .06, height * .29),
+            vx: random(170, 290) * (Math.random() > .5 ? 1 : -1),
+            vy: random(42, 82),
+            life: 1,
+            length: random(55, 120)
+          });
+          nextShootingStar = time + random(8, 17);
+        }
+        context.save();
+        context.globalCompositeOperation = "lighter";
+        for (let index = shootingStars.length - 1; index >= 0; index--) {
+          const meteor = shootingStars[index];
+          meteor.x += meteor.vx * delta;
+          meteor.y += meteor.vy * delta;
+          meteor.life -= delta * .46;
+          if (meteor.life <= 0) {
+            shootingStars.splice(index, 1);
+            continue;
+          }
+          const magnitude = Math.hypot(meteor.vx, meteor.vy);
+          const tailX = meteor.x - (meteor.vx / magnitude) * meteor.length;
+          const tailY = meteor.y - (meteor.vy / magnitude) * meteor.length;
+          const gradient = context.createLinearGradient(meteor.x, meteor.y, tailX, tailY);
+          gradient.addColorStop(0, `rgba(255,255,255,${meteor.life * .86})`);
+          gradient.addColorStop(.26, `rgba(176,228,255,${meteor.life * .46})`);
+          gradient.addColorStop(1, "rgba(176,228,255,0)");
+          context.strokeStyle = gradient;
+          context.lineWidth = 1.3;
+          context.beginPath();
+          context.moveTo(meteor.x, meteor.y);
+          context.lineTo(tailX, tailY);
+          context.stroke();
+        }
+        context.restore();
+      }
+
+      function animate(time) {
+        if (!lastTime) lastTime = time;
+        const delta = Math.min((time - lastTime) / 1000, .05);
+        lastTime = time;
+        elapsed = time / 1000;
+        smoothPointerX += (pointerX - smoothPointerX) * .035;
+        smoothPointerY += (pointerY - smoothPointerY) * .035;
+        drawBackground(time);
+        drawTree(time);
+        drawSnow(delta, time);
+        drawSparkles(delta);
+        updateShootingStars(delta, elapsed);
+        requestAnimationFrame(animate);
+      }
+
+      class MusicBox {
+        constructor() {
+          this.audio = null;
+          this.master = null;
+          this.timer = null;
+          this.nextChordTime = 0;
+          this.chordIndex = 0;
+          this.playing = false;
+          this.chords = [
+            [261.63,329.63,392.00,493.88,587.33],
+            [220.00,261.63,329.63,392.00,493.88],
+            [174.61,220.00,261.63,329.63,392.00],
+            [196.00,246.94,293.66,329.63,392.00]
+          ];
+        }
+        async start() {
+          if (!this.audio) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return false;
+            this.audio = new AudioContext();
+            this.master = this.audio.createGain();
+            this.master.gain.value = 0;
+            this.master.connect(this.audio.destination);
+          }
+          await this.audio.resume();
+          this.playing = true;
+          this.master.gain.cancelScheduledValues(this.audio.currentTime);
+          this.master.gain.setValueAtTime(this.master.gain.value, this.audio.currentTime);
+          this.master.gain.linearRampToValueAtTime(.19, this.audio.currentTime + 1.6);
+          this.nextChordTime = this.audio.currentTime + .10;
+          this.playChord();
+          this.timer = window.setInterval(() => this.playChord(), 900);
+          return true;
+        }
+        stop() {
+          if (!this.audio || !this.master) return;
+          this.playing = false;
+          window.clearInterval(this.timer);
+          this.timer = null;
+          this.master.gain.cancelScheduledValues(this.audio.currentTime);
+          this.master.gain.setValueAtTime(this.master.gain.value, this.audio.currentTime);
+          this.master.gain.linearRampToValueAtTime(0, this.audio.currentTime + .65);
+        }
+        playChord() {
+          if (!this.playing || !this.audio) return;
+          if (this.nextChordTime < this.audio.currentTime + .35) {
+            const chord = this.chords[this.chordIndex % this.chords.length];
+            const start = this.nextChordTime;
+            const pattern = [0,2,1,3,2,4,3,1];
+            const spacing = .36;
+            pattern.forEach((noteIndex, step) => {
+              this.playNote(
+                chord[noteIndex],
+                start + step * spacing,
+                2.35,
+                step === 0 ? .075 : .042,
+                step % 2 ? -.26 : .26
+              );
+            });
+            this.playNote(chord[4] * 2, start + .78, 1.75, .019, .36);
+            this.playNote(chord[2] * 2, start + 2.05, 1.5, .014, -.28);
+            this.chordIndex++;
+            this.nextChordTime += spacing * pattern.length;
+          }
+        }
+        playNote(frequency, when, duration, volume, pan) {
+          if (!this.audio || when < this.audio.currentTime - .1) return;
+          const now = Math.max(when, this.audio.currentTime);
+          const oscillator = this.audio.createOscillator();
+          const overtone = this.audio.createOscillator();
+          const gain = this.audio.createGain();
+          const overtoneGain = this.audio.createGain();
+          const panner = this.audio.createStereoPanner ? this.audio.createStereoPanner() : null;
+          oscillator.type = "sine";
+          oscillator.frequency.setValueAtTime(frequency, now);
+          overtone.type = "triangle";
+          overtone.frequency.setValueAtTime(frequency * 2.002, now);
+          gain.gain.setValueAtTime(.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + .035);
+          gain.gain.exponentialRampToValueAtTime(volume * .36, now + .26);
+          gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+          overtoneGain.gain.setValueAtTime(.0001, now);
+          overtoneGain.gain.exponentialRampToValueAtTime(volume * .15, now + .018);
+          overtoneGain.gain.exponentialRampToValueAtTime(.0001, now + Math.min(duration, 1.25));
+          oscillator.connect(gain);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          if (panner) {
+            gain.connect(panner);
+            panner.pan.setValueAtTime(pan, now);
+            panner.connect(this.master);
+          } else {
+            gain.connect(this.master);
+          }
+          oscillator.start(now);
+          overtone.start(now);
+          oscillator.stop(now + duration + .05);
+          overtone.stop(now + Math.min(duration, 1.3));
+        }
+      }
+
+      const music = new MusicBox();
+      musicButton.addEventListener("click", async () => {
+        if (music.playing) {
+          music.stop();
+          musicButton.classList.remove("is-playing");
+          musicButton.setAttribute("aria-pressed", "false");
+          musicButton.setAttribute("aria-label", "开启背景音乐");
+          musicLabel.textContent = "开启音乐";
+          return;
+        }
+        const started = await music.start();
+        if (started) {
+          musicButton.classList.add("is-playing");
+          musicButton.setAttribute("aria-pressed", "true");
+          musicButton.setAttribute("aria-label", "关闭背景音乐");
+          musicLabel.textContent = "关闭音乐";
+        }
+      });
+      window.addEventListener("pointermove", (event) => {
+        pointerX = (event.clientX / width - .5) * 2;
+        pointerY = (event.clientY / height - .5) * 2;
+      }, { passive: true });
+      window.addEventListener("pointerleave", () => { pointerX = 0; pointerY = 0; });
+      window.addEventListener("pointerdown", (event) => {
+        if (event.target === musicButton || musicButton.contains(event.target)) return;
+        launchSparkBurst(event.clientX, event.clientY, 16);
+      }, { passive: true });
+      window.addEventListener("resize", resize, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) lastTime = 0;
+      });
+      buildGlowSprites();
+      resize();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
